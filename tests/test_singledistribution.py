@@ -76,6 +76,23 @@ def test_prescribed_score():
     assert sd.to_dict()["target_score"] == 0.1
 
 
+@pytest.mark.filterwarnings("error:.*observed.*:FutureWarning")
+def test_categorical_classification_counts():
+    fig, ax = plt.subplots()
+    try:
+        sd = SingleDistribution(
+            feature=pd.Series(["a", "b", "a", "a"], dtype="category", name="x"),
+            target=pd.Series(["yes", "yes", "no", "yes"], name="y"),
+            target_score=0.5,
+            metric="count",
+            ax=ax,
+        )
+        sd()
+        np.testing.assert_array_equal(ax.lines[0].get_ydata(), [3, 1])
+    finally:
+        plt.close(fig)
+
+
 def test_deskew_symmetrical():
     # initialise inputs
     _, ax = plt.subplots()

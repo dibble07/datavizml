@@ -382,6 +382,7 @@ class SingleDistribution:
                     index=self.feature.name,
                     columns=self.target.name,
                     fill_value=0,
+                    observed=False,
                 )
                 self.__feature_summary["count"] = self.__feature_summary.sum(axis=1)
         else:
